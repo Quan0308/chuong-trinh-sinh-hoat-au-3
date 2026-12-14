@@ -161,7 +161,8 @@ body.xmas .tile.c0:not(.done)::before{border-color:rgba(27,26,23,.4)}
 .qtext{font-family:var(--display);font-size:clamp(24px,5.2vh,60px);font-weight:700;line-height:1.18;text-wrap:balance}
 .qtext .scr{display:flex;gap:.3em;justify-content:center;flex-wrap:wrap;margin-top:2vh}
 .qtext .scr span{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;height:1.5em;padding:.1em .2em 0;
-  background:var(--yellow);border:var(--bw) solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);font-weight:800}
+  background:var(--card);border:var(--bw) solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);font-weight:800;text-transform:uppercase}
+#q.free .qtext .scr{margin:2.2vh 0 .6vh}
 .qimg{max-height:22vh;max-width:100%;object-fit:contain;align-self:center;border-radius:12px;border:var(--bw) solid var(--ink)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.4vw;text-align:left}
 .opt{display:flex;align-items:center;gap:.7em;background:var(--card);padding:1.1vh 1vw;min-height:7.5vh;
@@ -178,13 +179,13 @@ body.xmas .tile.c0:not(.done)::before{border-color:rgba(27,26,23,.4)}
 .opt.dim{opacity:.35}
 @keyframes okPop{40%{transform:scale(1.03)}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-/* ---------- đuổi hình bắt chữ: big picture + letter boxes, no A–D ---------- */
+/* ---------- đuổi hình bắt chữ & sắp xếp chữ: letter boxes, no A–D (#q.free) ---------- */
 .word{display:none;flex-wrap:nowrap;justify-content:center;gap:1.2vh 2vw;margin-top:2.6vh;
   --cs:min(6.6vh, calc((100cqw - (var(--w) - 1) * 2vw) / (var(--n) * 1.16)))}
-#q.pic .word{display:flex}
-#q.pic .opts,#q.pic .answer{display:none}
+#q.free .word{display:flex}
+#q.free .opts,#q.free .answer{display:none}
+#q.free .qcard{container-type:inline-size}
 #q.pic .qimg{height:40vh;max-height:none;width:auto;max-width:100%}
-#q.pic .qcard{container-type:inline-size}
 #q.pic .qtext{font-size:clamp(20px,3.8vh,44px)}
 .word .w{display:flex;gap:calc(var(--cs) * .12)}
 .word .ch{width:var(--cs);height:calc(var(--cs) * 1.16);display:flex;align-items:center;justify-content:center;
@@ -583,9 +584,10 @@ function openQ(i){
   const [main,scr]=q[0].split("|");
   $("qText").innerHTML=main+(scr?`<div class="scr">${scr.split("/").map(c=>`<span>${c.trim()}</span>`).join("")}</div>`:"");
   const img=$("qImg"); if(q[3]){img.src=IMG[q[3]];img.style.display=""}else{img.removeAttribute("src");img.style.display="none"}
-  $("q").classList.toggle("pic",!!q[3]);                 // đuổi hình bắt chữ: không có A/B/C/D, chỉ ô chữ
+  const free=!!q[3]||!!scr;                             // đuổi hình bắt chữ / sắp xếp chữ: không có A/B/C/D, chỉ ô chữ
+  $("q").classList.toggle("pic",!!q[3]);$("q").classList.toggle("free",free);
   let n=0;$("word").classList.remove("on");
-  const ws=q[3]?q[1].toLocaleUpperCase("vi").split(/\s+/):[];
+  const ws=free?q[1].toLocaleUpperCase("vi").split(/\s+/):[];
   $("word").style.setProperty("--w",ws.length);$("word").style.setProperty("--n",ws.join("").length);
   $("word").innerHTML=ws.map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="transition-delay:${(n++)*70}ms">${c}</span>`).join("")}</span>`).join("");
   const {o,pos}=buildOpts(i);curPos=pos;
@@ -624,7 +626,7 @@ const paintAnsBtn=on=>$("ansBtn").innerHTML=on?`${I.eyeOff} Ẩn đáp án`:`${I
 function toggleAnswer(){
   const a=$("ans"),on=!a.classList.contains("on");a.classList.toggle("on",on);
   paintAnsBtn(on);paintOpts(on);$("word").classList.toggle("on",on);
-  if(on){stopQTimer();ding();burst($("q").classList.contains("pic")?$("word"):($("opts").querySelector(".opt.ok")||$("aText")),30)}
+  if(on){stopQTimer();ding();burst($("q").classList.contains("free")?$("word"):($("opts").querySelector(".opt.ok")||$("aText")),30)}
 }
 
 /* ---------- 60-second question timer ---------- */
