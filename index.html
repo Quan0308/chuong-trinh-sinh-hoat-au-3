@@ -113,7 +113,30 @@ button.stk:active{transform:translate(var(--sh),var(--sh));box-shadow:0 0 0 var(
 
 /* ---------- Giáng Sinh: chỉ hiện ở Chủ đề 2 ---------- */
 .garland{display:none;height:clamp(26px,4.4vh,44px);margin:-.6vh 0 .2vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 44'%3E%3Cpath d='M0 4Q50 24 100 4Q150 24 200 4Q250 24 300 4Q350 24 400 4' fill='none' stroke='%231b1a17' stroke-width='2.5'/%3E%3Crect x='46' y='12' width='8' height='7' rx='1.5' fill='%231b1a17'/%3E%3Cellipse cx='50' cy='28' rx='7' ry='10' fill='%23ffc83d' stroke='%231b1a17' stroke-width='2.5'/%3E%3Crect x='146' y='12' width='8' height='7' rx='1.5' fill='%231b1a17'/%3E%3Cellipse cx='150' cy='28' rx='7' ry='10' fill='%23e5432f' stroke='%231b1a17' stroke-width='2.5'/%3E%3Crect x='246' y='12' width='8' height='7' rx='1.5' fill='%231b1a17'/%3E%3Cellipse cx='250' cy='28' rx='7' ry='10' fill='%232563c9' stroke='%231b1a17' stroke-width='2.5'/%3E%3Crect x='346' y='12' width='8' height='7' rx='1.5' fill='%231b1a17'/%3E%3Cellipse cx='350' cy='28' rx='7' ry='10' fill='%232e9e4f' stroke='%231b1a17' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x left top/auto 100%}
-body.xmas .garland{display:block}
+body.xmas .garland,#end .garland{display:block}
+/* ---------- end screen ---------- */
+#end{padding:3vh 0 3vh}
+#end .top{display:flex;align-items:center;padding:0 3vw}
+#end .garland{margin:.6vh 0 0}
+#end .main{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3vw;padding:0 7vw;width:min(1500px,100%);margin:0 auto}
+#end .thanks{font-family:var(--card-font);font-weight:400;font-size:clamp(40px,11vh,128px);line-height:1.05}
+#end .who{font-size:clamp(17px,2.9vh,32px);font-weight:800;color:var(--muted);line-height:1.45;margin:1.6vh 0 4vh;max-width:30em}
+#end .wish{display:inline-block;background:var(--red);color:#fff;font-family:var(--card-font);font-weight:400;
+  font-size:clamp(34px,8.6vh,100px);line-height:1.15;padding:.14em .5em .2em;white-space:nowrap;transform:rotate(-2deg);transform-origin:left bottom}
+#end .star{width:clamp(160px,34vh,380px)}
+#end .star svg{width:100%;height:auto;display:block}
+#end .tally{display:flex;align-items:center;gap:clamp(8px,1vw,14px);flex-wrap:wrap;justify-content:center;padding:0 3vw 1.6vh;font-size:clamp(13px,2vh,22px);font-weight:900}
+#end .tally .lab{color:var(--muted)}
+#end .tm{display:flex;align-items:center;gap:.5em;background:var(--card);padding:.3em .35em .3em .8em}
+#end .tm .sw{width:.8em;height:.8em;border-radius:50%;border:2px solid var(--ink)}
+#end .tm .c{min-width:2.5em;text-align:center;background:var(--paper);border:2px solid var(--ink);border-radius:9px;padding:.05em .5em;font-variant-numeric:tabular-nums}
+#end .sign{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-weight:800;font-size:clamp(13px,1.9vh,20px)}
+#end .sign img{width:clamp(34px,5vh,52px);height:clamp(34px,5vh,52px);border-radius:50%;background:#fff;border:2px solid var(--ink)}
+#end.on .thanks{animation:cardIn .5s var(--ease) both}
+#end.on .who{animation:cardIn .5s .15s var(--ease) both}
+#end.on .wish{animation:pop .6s .35s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:rotate(-2deg) scale(.6)}to{opacity:1;transform:rotate(-2deg)}}
+@media (max-width:760px){#end .main{grid-template-columns:1fr;text-align:center}#end .star{margin:0 auto;grid-row:1;width:120px}#end .who{margin-inline:auto}}
 body.xmas .tile:not(.done)::before{content:"";position:absolute;inset:.13em;border:.035em dotted rgba(255,255,255,.75);border-radius:9px;pointer-events:none}
 body.xmas .tile.c0:not(.done)::before{border-color:rgba(27,26,23,.4)}
 .star-cell{display:flex;align-items:center;justify-content:center;min-height:0}
@@ -238,6 +261,7 @@ body.xmas .tile.c0:not(.done)::before{border-color:rgba(27,26,23,.4)}
     <div class="topics" id="topicBtns"></div>
     <div class="home-actions">
       <button class="stk chip" id="fsBtn"></button>
+      <button class="stk chip" id="endBtn">🎄 Lời cảm ơn</button>
       
       <span class="sp"></span>
       <button class="link" id="keysBtn">Phím tắt</button>
@@ -245,6 +269,22 @@ body.xmas .tile.c0:not(.done)::before{border-color:rgba(27,26,23,.4)}
     </div>
     <div class="keys stk" id="keys"><b>Space</b>chạy / dừng đồng hồ câu &nbsp; <b>Enter</b>xem đáp án &nbsp; <b>1–5</b>tặng hoa cho chi đoàn &nbsp; <b>Esc</b>quay lại &nbsp; <b>M</b>tắt tiếng &nbsp; <b>F</b>toàn màn hình</div>
   </div>
+</section>
+
+<!-- END -->
+<section id="end" class="screen">
+  <div class="top"><button class="stk chip sq" id="endHome" title="Về trang chủ (Esc)"></button></div>
+  <div class="garland"></div>
+  <div class="main">
+    <div>
+      <h1 class="thanks">Cảm ơn các em!</h1>
+      <p class="who">Cảm ơn các em Ấu 3 cùng quý anh chị Huynh trưởng đã cùng nhau học hỏi và vui chơi trong buổi sinh hoạt hôm nay.</p>
+      <div class="wish stk">Chúc mừng Giáng Sinh<br>an lành!</div>
+    </div>
+    <div class="star" id="endStar"></div>
+  </div>
+  <div class="tally" id="endTally"></div>
+  <div class="sign"><img id="endLogo" alt="">Xứ đoàn Thánh Phanxicô Xaviê · Giáo xứ Thạch Đà · 27/12/2026</div>
 </section>
 
 <!-- BOARD -->
@@ -611,6 +651,17 @@ function toggleTopic(force){
 
 /* ---------- wiring ---------- */
 $("homeBtn").innerHTML=I.home;
+$("endHome").innerHTML=I.home;
+function openEnd(){
+  $("endTally").innerHTML=`<span class="lab">🌸 Hoa của các chi đoàn:</span>`+TEAMS.map((t,i)=>
+    `<span class="tm stk"><span class="sw" style="background:${t.color}"></span>${t.name} <span class="c">🌸 ${S.flowers[i]}</span></span>`).join("");
+  show("end");
+  setTimeout(()=>{burst($("endStar"),36,"🎄");burst(document.querySelector("#end .wish"),30,"⭐")},700);
+}
+$("endLogo").src=document.querySelector(".brand img").src;
+$("endStar").innerHTML=STAR;
+$("endBtn").onclick=openEnd;
+$("endHome").onclick=()=>{renderHome();show("home")};
 $("backBtn").innerHTML=`${I.back} Về bảng ô số`;
 $("wrapBtn").innerHTML=`${I.book} Đúc kết`;
 $("fsBtn").innerHTML=`${I.expand} Toàn màn hình`;
@@ -649,6 +700,7 @@ document.addEventListener("keydown",e=>{
     else if(k==="Enter"){e.preventDefault();toggleAnswer()}
     else if(k==="Escape") backToBoard();
   } else if(onB&&k==="Escape") goHome();
+  else if(k==="Escape"&&$("end").classList.contains("on")){renderHome();show("home")}
 });
 
 renderHome();
