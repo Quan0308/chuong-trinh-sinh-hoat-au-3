@@ -192,7 +192,9 @@ body.xmas .tile.c0:not(.done)::before{border-color:rgba(27,26,23,.4)}
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:10px;box-shadow:0 calc(var(--sh) * .6) 0 var(--ink);
   font-family:var(--display);font-weight:800;font-size:calc(var(--cs) * .7);color:transparent;padding-top:.08em;
   transition:background .25s,color .25s,transform .35s var(--ease)}
-.word.on .ch{background:var(--yellow);color:var(--ink);transform:rotateX(360deg)}
+.word.on .ch,.word .ch.open{background:var(--yellow);color:var(--ink);transform:rotateX(360deg)}
+.word:not(.on) .ch:not(.open){cursor:pointer}
+.word:not(.on) .ch:not(.open):hover{background:#fff;transform:translateY(-3px)}
 .answer{border-top:var(--bw) dashed #cdbf9e;padding-top:2.2vh;display:none}
 .answer.on{display:block;animation:cardIn .35s var(--ease)}
 .answer .lbl{display:inline-block;font-size:clamp(13px,1.9vh,20px);font-weight:900;color:#fff;background:var(--green);padding:.15em .7em;border-radius:8px}
@@ -589,6 +591,7 @@ function openQ(i){
   let n=0;$("word").classList.remove("on");
   const ws=free?q[1].toLocaleUpperCase("vi").split(/\s+/):[];
   $("word").style.setProperty("--w",ws.length);$("word").style.setProperty("--n",ws.join("").length);
+  $("word").title=free?"Bấm vào một ô để lật gợi ý chữ đó":"";
   $("word").innerHTML=ws.map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="transition-delay:${(n++)*70}ms">${c}</span>`).join("")}</span>`).join("");
   const {o,pos}=buildOpts(i);curPos=pos;
   $("opts").innerHTML=o.map((t,k)=>`<button class="opt stk" data-k="${k}"><span class="L">${LET[k]}</span>${t?`<span>${t}</span>`:'<span class="blank"></span>'}</button>`).join("");
@@ -623,8 +626,15 @@ function paintOpts(on){
 function backToBoard(){stopQTimer();renderBoard();show("board")}
 
 const paintAnsBtn=on=>$("ansBtn").innerHTML=on?`${I.eyeOff} Ẩn đáp án`:`${I.eye} Xem đáp án`;
+/* bấm 1 ô chữ để lật gợi ý; lật hết thì coi như xem đáp án */
+$("word").onclick=e=>{
+  const c=e.target.closest(".ch");if(!c||$("word").classList.contains("on")||c.classList.contains("open")) return;
+  c.style.transitionDelay="0ms";c.classList.add("open");flip();
+  if(!$("word").querySelector(".ch:not(.open)")) toggleAnswer();
+};
 function toggleAnswer(){
   const a=$("ans"),on=!a.classList.contains("on");a.classList.toggle("on",on);
+  if(!on) $("word").querySelectorAll(".ch.open").forEach(c=>c.classList.remove("open"));
   paintAnsBtn(on);paintOpts(on);$("word").classList.toggle("on",on);
   if(on){stopQTimer();ding();burst($("q").classList.contains("free")?$("word"):($("opts").querySelector(".opt.ok")||$("aText")),30)}
 }
