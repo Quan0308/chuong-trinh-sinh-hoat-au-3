@@ -50,11 +50,25 @@ There is no build step, package manager, linter or test suite.
 - `WRAP`: the "Đúc kết" closing text for each topic.
 - `TEAMS`: the team names and colours.
 - `TOPIC_SECONDS`: 20 minutes per topic.
-- `Q_SECONDS`: 20 s per question. It is a soft guide, not a rule: at 0 the timer stops and turns grey, with no overtime count and no alarm.
+- `Q_SECONDS`: 10 s per question (the team found 20 s too long). The last 3 s turn red. It is a soft guide, not a rule: at 0 the timer stops and turns grey, with no overtime count and no alarm. It does **not** start when a question opens: the MC reads the question first, then clicks the clock or presses Space. While it waits, the clock says "bấm để chạy".
 
 **Screens:** `<section class="screen">` elements are switched with `show(id)`.
-- `home` → `board` (the tile grid for one topic) → `q` (the question) → back to the board.
+- `home` → `board` (one topic's questions as a Christmas tree) → `q` (the question) → back to the board.
+- The board is a Christmas tree in both topics. Each question is a round bauble (`button.tile.bauble`, colours `c0`–`c3`) hanging on the tree; the tree itself (jagged tiers, light strings, star, trunk, gifts) is a background SVG `#treeArt`.
+  - `treeRows(n)` splits the questions into rows that grow from the top: 17 → 1·2·3·5·6 and 20 → 2·3·4·5·6.
+  - A played bauble (`.done`) turns paper-coloured with a dashed border, a faded number and a green ✓.
+  - `layoutTree()` measures `#grid`, works out the slot size `b` from the free space, draws `#treeArt` and positions each bauble. It runs from `renderBoard`, from `show("board")` (the board must be visible to measure) and on `resize`.
+  - The bauble is drawn smaller than its slot (`BALL = .9`, the team asked for smaller baubles), so the tree shows more green. Tune `BALL` to resize the baubles; the number is `.6 × --b`.
+  - `RH = 1.3` is the row spacing. The team wanted a taller, slimmer tree that doesn't look squashed: a bigger `RH` makes the tree taller and narrower, but the slot `b` shrinks, so raise `BALL` to compensate.
+  - An earlier variant (each question as a slanted piece of the tree, with lights and ornaments once played) was tried and dropped in favour of baubles.
 - `end` is the thank-you / Giáng Sinh page, opened from home.
+- `#rail` is the fixed right column (`--railw`, `paper-2` panel with an ink left border), shown on `home`/`board`/`q` via `body.rail-on`, which narrows those screens. It is the one HUD cluster:
+  - the topic clock `#topicClock` at the top, only in a topic (`body.in-topic`), so the top bars no longer hold a clock;
+  - the "Bảng điểm" header (opens the big `score` screen);
+  - one round avatar per chi đoàn (team colour + number, flower-count pill under it, auto-battler style), sorted by flowers with FLIP reordering. The leader gets a yellow ring, a yellow pill and a 👑. Click is +1. To take a flower away, there is a red "−" badge that appears on hover (handled by one delegated capture listener on `.minus`), right-click, or Shift+1–5. A removal gives a short low beep and a red shake (`.drop`). Flowers never go below 0. `renderRail()` is called from `renderHome`/`renderTeams`.
+  - There is no separate award row. When the answer is shown, `#rail.give` shows a "🌸 Tặng hoa" tip instead.
+  - It hides below 900px wide.
+- `score` is the big "Bảng điểm" ranking (`openScore`/`closeScore`), opened by the rail header or B; it returns to the screen it came from. The rail is hidden on `score` and `end`.
 - Overlays: `#wrap` (Đúc kết) and `#ask` (the in-game "Chơi lại từ đầu?" confirm; don't use native `confirm()`/`alert()`).
 - `cur` is the current topic object and `curQ` the current question index.
 
@@ -69,7 +83,7 @@ There is no build step, package manager, linter or test suite.
 - It is per browser, so each tester has their own progress.
 - "Chơi lại từ đầu" resets `done`, `clock` and `flowers`.
 
-**Christmas theming:** `body.xmas` is toggled on only for topic `t2`. It shows the `.garland` light string and dotted tile borders, and puts the `STAR` SVG in the spare grid cell. The end screen always shows the garland.
+**Christmas theming:** `body.xmas` is toggled on only for topic `t2`. It shows the `.garland` light string under the top bar of the question screen. The garland is hidden on `board`, because the tree has its own lights and the height goes to the baubles. The end screen always shows the garland and the `STAR` SVG.
 
 **Design system:** "sticker" style in TNTT scarf colours.
 - Every control uses `.stk` (ink border + hard offset shadow).
@@ -85,7 +99,9 @@ There is no build step, package manager, linter or test suite.
 **Keyboard:**
 - Space: start or stop the question timer.
 - Enter: show or hide the answer.
-- 1–5: give a flower to a chi đoàn (right-click a team chip removes one).
+- 1–5: give a flower to a chi đoàn.
+- Shift+1–5: take one away (matched by `e.code`, so it works with Shift; the numpad works too).
+- B: open or close the Bảng điểm.
 - Esc: go back.
 - M: mute.
 - F: fullscreen.
@@ -98,7 +114,7 @@ The user installed two Claude Code skills, in `~/.claude/skills/`, for this proj
 
 - **`game-ui-frontend`** (from OpenAI's game-studio plugin). This is the main reference here, and the game follows it:
   - Protect the play surface (the board and the question card).
-  - Keep one primary control cluster and show secondary UI only in context, e.g. the award row, hint boxes, the overlays.
+  - Keep one primary control cluster (the right rail) and show secondary UI only in context, e.g. the tặng-hoa tip, hint boxes, the overlays.
   - Save strong motion for state changes and rewards: tile flip, answer reveal, confetti.
   - Respect reduced motion.
   - Use DOM for text-heavy UI.
@@ -108,6 +124,6 @@ The user installed two Claude Code skills, in `~/.claude/skills/`, for this proj
 
 ## Preferences the user has stated
 
-- Keep the MC screen minimal. Hide what isn't needed for the current step; for example, the award row appears only once an answer is revealed.
+- Keep the MC screen minimal. Hide what isn't needed for the current step; for example, the "tặng hoa" tip appears only once an answer is revealed.
 - File names have no spaces or diacritics.
 - The repo holds only `index.html`, `assets/` and this file.
