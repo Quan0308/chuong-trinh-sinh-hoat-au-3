@@ -348,7 +348,7 @@ body.xmas .garland,#end .garland{display:block}
       <button class="link" id="keysBtn">Phím tắt</button>
       <button class="link" id="resetBtn"></button>
     </div>
-    <div class="keys stk" id="keys"><b>Space</b>chạy / dừng đồng hồ câu &nbsp; <b>Enter</b>xem đáp án &nbsp; <b>1–5</b>tặng hoa cho chi đoàn &nbsp; <b>Shift+1–5</b>trừ 1 hoa &nbsp; <b>B</b>bảng điểm &nbsp; <b>Esc</b>quay lại &nbsp; <b>M</b>tắt tiếng &nbsp; <b>F</b>toàn màn hình</div>
+    <div class="keys stk" id="keys"><b>Space</b>chạy / dừng đồng hồ câu &nbsp; <b>Enter</b>xem đáp án &nbsp; <b>1–5</b>tặng sao cho chi đoàn &nbsp; <b>Shift+1–5</b>trừ 1 sao &nbsp; <b>B</b>bảng điểm &nbsp; <b>Esc</b>quay lại &nbsp; <b>M</b>tắt tiếng &nbsp; <b>F</b>toàn màn hình</div>
   </div>
 </section>
 
@@ -369,10 +369,10 @@ body.xmas .garland,#end .garland{display:block}
 </section>
 
 <!-- RAIL: bảng điểm luôn hiện -->
-<aside class="rail" id="rail" aria-label="Điểm các chi đoàn" title="Bấm để cộng 1 bông hoa · chuột phải để trừ">
+<aside class="rail" id="rail" aria-label="Điểm các chi đoàn" title="Bấm để cộng 1 ngôi sao · chuột phải để trừ">
   <button class="clock" id="topicClock" title="Giờ của chủ đề (tự chạy) — bấm để tạm dừng"></button>
   <button class="rail-h" id="railH" title="Mở bảng điểm lớn (phím B)"></button>
-  <div class="rail-tip">🌸 Tặng hoa</div>
+  <div class="rail-tip">⭐ Tặng sao</div>
   <div class="rail-list" id="railList"></div>
 </aside>
 
@@ -381,7 +381,7 @@ body.xmas .garland,#end .garland{display:block}
   <div class="bar">
     <button class="stk chip sq" id="scoreBack" title="Quay lại (Esc)"></button>
     <div class="title">Bảng điểm</div>
-    <span class="hint">Bấm để cộng 1 bông hoa · nút − hoặc chuột phải để trừ</span>
+    <span class="hint">Bấm để cộng 1 ngôi sao · nút − hoặc chuột phải để trừ</span>
   </div>
   <div class="board-sc" id="scoreList"></div>
 </section>
@@ -427,7 +427,7 @@ body.xmas .garland,#end .garland{display:block}
 
 <div id="ask" class="overlay"><div class="card stk">
   <h3>Chơi lại từ đầu?</h3>
-  <p>Các ô đã lật, số hoa của 5 chi đoàn và đồng hồ 20 phút của cả 2 chủ đề sẽ được đặt lại.</p>
+  <p>Các ô đã lật, số sao của 5 chi đoàn và đồng hồ 20 phút của cả 2 chủ đề sẽ được đặt lại.</p>
   <div class="row"><button class="stk btn b-plain" id="askNo">Thôi, giữ lại</button><button class="stk btn b-red" id="askYes">Chơi lại</button></div>
 </div></div>
 <div id="wrap" class="overlay"><div class="card" id="wrapCard"></div><div class="close">bấm bất kỳ đâu để đóng</div></div>
@@ -538,7 +538,7 @@ const WRAP = {
  t2:`<p>Chúa Giêsu đã đến thế gian để đem tình yêu và ơn cứu độ đến cho chúng ta. Vì thế, chúng ta hãy đón Chúa vào tâm hồn và tiếp tục đem tình yêu ấy đến với mọi người.</p>`
 };
 
-/* 5 chi đoàn · mỗi câu đúng được 1 bông hoa */
+/* 5 chi đoàn · mỗi câu đúng được 1 ngôi sao */
 const TEAMS = [
  {name:"Chi đoàn 1", color:"#ef5b5b"},{name:"Chi đoàn 2", color:"#f39c34"},{name:"Chi đoàn 3", color:"#3fb877"},
  {name:"Chi đoàn 4", color:"#4c8fe6"},{name:"Chi đoàn 5", color:"#a46ee8"}
@@ -701,7 +701,7 @@ function addFlower(k,d){
   if(d<0&&!S.flowers[k]) return;
   S.flowers[k]=Math.max(0,S.flowers[k]+d);save();renderTeams();
   if($("score").classList.contains("on")) renderScore();
-  if(d>0){ding();document.querySelectorAll(`.row-sc[data-k="${k}"],.ri[data-k="${k}"]`).forEach(b=>{b.classList.add("bump");burst(b,14,"🌸")})}
+  if(d>0){ding();document.querySelectorAll(`.row-sc[data-k="${k}"],.ri[data-k="${k}"]`).forEach(b=>{b.classList.add("bump");burst(b,14,"⭐")})}
   else{beep(180,.22,"square",.12);document.querySelectorAll(`.row-sc[data-k="${k}"],.ri[data-k="${k}"]`).forEach(b=>b.classList.add("drop"))}
 }
 
@@ -818,8 +818,8 @@ function renderRail(){
   const order=TEAMS.map((t,i)=>i).sort((a,b)=>S.flowers[b]-S.flowers[a]||a-b);
   L.innerHTML=order.map(i=>{
     const f=S.flowers[i], t=TEAMS[i];
-    return `<button class="ri ${f>0&&f===Math.max(...S.flowers)?"lead":""}" data-k="${i}" title="${t.name} · bấm +1, chuột phải −1" aria-label="${t.name}: ${f} hoa">
-      <span class="minus" title="Trừ 1 hoa (Shift+${i+1})">−</span><span class="av" style="background:${t.color}">${i+1}</span><span class="c"><i>🌸</i>${f}</span></button>`}).join("");
+    return `<button class="ri ${f>0&&f===Math.max(...S.flowers)?"lead":""}" data-k="${i}" title="${t.name} · bấm +1, chuột phải −1" aria-label="${t.name}: ${f} sao">
+      <span class="minus" title="Trừ 1 sao (Shift+${i+1})">−</span><span class="av" style="background:${t.color}">${i+1}</span><span class="c"><i>⭐</i>${f}</span></button>`}).join("");
   L.querySelectorAll(".ri").forEach(b=>{
     b.onclick=()=>addFlower(+b.dataset.k,1);
     b.oncontextmenu=e=>{e.preventDefault();addFlower(+b.dataset.k,-1)};
@@ -836,10 +836,10 @@ function renderScore(){
   const order=TEAMS.map((t,i)=>i).sort((a,b)=>S.flowers[b]-S.flowers[a]||a-b);
   $("scoreList").innerHTML=order.map(i=>{
     const f=S.flowers[i], rank=1+S.flowers.filter(x=>x>f).length, t=TEAMS[i];
-    return `<button class="row-sc stk ${f>0&&rank===1?"r1":""}" data-k="${i}"><span class="minus" title="Trừ 1 hoa (Shift+${i+1})">−</span><span class="rk">${rank}</span>
+    return `<button class="row-sc stk ${f>0&&rank===1?"r1":""}" data-k="${i}"><span class="minus" title="Trừ 1 sao (Shift+${i+1})">−</span><span class="rk">${rank}</span>
       <span class="nm"><span class="sw" style="background:${t.color}"></span>${t.name}</span>
       <span class="track"><span class="fill ${f?"":"z"}" style="width:${f/max*100}%;background:${t.color}"></span></span>
-      <span class="c">🌸 ${f}</span></button>`}).join("");
+      <span class="c">⭐ ${f}</span></button>`}).join("");
   document.querySelectorAll(".row-sc").forEach(b=>{
     b.onclick=()=>addFlower(+b.dataset.k,1);
     b.oncontextmenu=e=>{e.preventDefault();addFlower(+b.dataset.k,-1)};
@@ -856,8 +856,8 @@ function closeScore(){if(scoreFrom==="home") renderHome(); else if(scoreFrom==="
 $("homeBtn").innerHTML=I.home;
 $("endHome").innerHTML=I.home;
 function openEnd(){
-  $("endTally").innerHTML=`<span class="lab">🌸 Hoa của các chi đoàn:</span>`+TEAMS.map((t,i)=>
-    `<span class="tm stk"><span class="sw" style="background:${t.color}"></span>${t.name} <span class="c">🌸 ${S.flowers[i]}</span></span>`).join("");
+  $("endTally").innerHTML=`<span class="lab">⭐ Sao của các chi đoàn:</span>`+TEAMS.map((t,i)=>
+    `<span class="tm stk"><span class="sw" style="background:${t.color}"></span>${t.name} <span class="c">⭐ ${S.flowers[i]}</span></span>`).join("");
   show("end");
   setTimeout(()=>{burst($("endStar"),36,"🎄");burst(document.querySelector("#end .wish"),30,"⭐")},700);
 }

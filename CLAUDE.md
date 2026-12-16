@@ -8,6 +8,7 @@ This is "Lật Ô Số", a quiz game for the Ấu 3 catechism session (TNTT, X�
 
 - All UI text is Vietnamese.
 - Teams are always called "Chi đoàn 1–5", never "Đội".
+- Points are stars (⭐, "tặng sao"), not flowers: flowers didn't fit Christmas.
 - The questions and answers come from the program PDF (`~/Downloads/2026 - CHƯƠNG TRÌNH SINH HOẠT ẤU 3.pdf`). Don't reword them.
 
 ## Layout, build, deploy
@@ -65,8 +66,8 @@ There is no build step, package manager, linter or test suite.
 - `#rail` is the fixed right column (`--railw`, `paper-2` panel with an ink left border), shown on `home`/`board`/`q` via `body.rail-on`, which narrows those screens. It is the one HUD cluster:
   - the topic clock `#topicClock` at the top, only in a topic (`body.in-topic`), so the top bars no longer hold a clock;
   - the "Bảng điểm" header (opens the big `score` screen);
-  - one round avatar per chi đoàn (team colour + number, flower-count pill under it, auto-battler style), sorted by flowers with FLIP reordering. The leader gets a yellow ring, a yellow pill and a 👑. Click is +1. To take a flower away, there is a red "−" badge that appears on hover (handled by one delegated capture listener on `.minus`), right-click, or Shift+1–5. A removal gives a short low beep and a red shake (`.drop`). Flowers never go below 0. `renderRail()` is called from `renderHome`/`renderTeams`.
-  - There is no separate award row. When the answer is shown, `#rail.give` shows a "🌸 Tặng hoa" tip instead.
+  - one round avatar per chi đoàn (team colour + number, star-count pill under it, auto-battler style), sorted by stars with FLIP reordering. The leader gets a yellow ring, a yellow pill and a 👑. Click is +1. To take a star away, there is a red "−" badge that appears on hover (handled by one delegated capture listener on `.minus`), right-click, or Shift+1–5. A removal gives a short low beep and a red shake (`.drop`). Stars never go below 0. `renderRail()` is called from `renderHome`/`renderTeams`.
+  - There is no separate award row. When the answer is shown, `#rail.give` shows a "⭐ Tặng sao" tip instead.
   - It hides below 900px wide.
 - `score` is the big "Bảng điểm" ranking (`openScore`/`closeScore`), opened by the rail header or B; it returns to the screen it came from. The rail is hidden on `score` and `end`.
 - Overlays: `#wrap` (Đúc kết) and `#ask` (the in-game "Chơi lại từ đầu?" confirm; don't use native `confirm()`/`alert()`).
@@ -79,7 +80,7 @@ There is no build step, package manager, linter or test suite.
   - Clicking one box reveals that letter as a hint. Revealing every box calls `toggleAnswer()`.
   - `#q.pic` additionally enlarges the image.
 
-**State:** `S = {done, clock, flowers, mute}` is saved to `localStorage` under key `latoso-au3-2026` through `save()` after every change, so a refresh mid-game loses nothing.
+**State:** `S = {done, clock, flowers, mute}` (`flowers` holds the star points; the name is kept so saved games still load) is saved to `localStorage` under key `latoso-au3-2026` through `save()` after every change, so a refresh mid-game loses nothing.
 - It is per browser, so each tester has their own progress.
 - "Chơi lại từ đầu" resets `done`, `clock` and `flowers`.
 
@@ -99,7 +100,7 @@ There is no build step, package manager, linter or test suite.
 **Keyboard:**
 - Space: start or stop the question timer.
 - Enter: show or hide the answer.
-- 1–5: give a flower to a chi đoàn.
+- 1–5: give a star to a chi đoàn.
 - Shift+1–5: take one away (matched by `e.code`, so it works with Shift; the numpad works too).
 - B: open or close the Bảng điểm.
 - Esc: go back.
@@ -114,7 +115,7 @@ The user installed two Claude Code skills, in `~/.claude/skills/`, for this proj
 
 - **`game-ui-frontend`** (from OpenAI's game-studio plugin). This is the main reference here, and the game follows it:
   - Protect the play surface (the board and the question card).
-  - Keep one primary control cluster (the right rail) and show secondary UI only in context, e.g. the tặng-hoa tip, hint boxes, the overlays.
+  - Keep one primary control cluster (the right rail) and show secondary UI only in context, e.g. the tặng-sao tip, hint boxes, the overlays.
   - Save strong motion for state changes and rewards: tile flip, answer reveal, confetti.
   - Respect reduced motion.
   - Use DOM for text-heavy UI.
@@ -124,6 +125,6 @@ The user installed two Claude Code skills, in `~/.claude/skills/`, for this proj
 
 ## Preferences the user has stated
 
-- Keep the MC screen minimal. Hide what isn't needed for the current step; for example, the "tặng hoa" tip appears only once an answer is revealed.
+- Keep the MC screen minimal. Hide what isn't needed for the current step; for example, the "tặng sao" tip appears only once an answer is revealed.
 - File names have no spaces or diacritics.
 - The repo holds only `index.html`, `assets/` and this file.
