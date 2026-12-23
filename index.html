@@ -218,22 +218,22 @@ body.xmas .garland,#end .garland{display:block}
 @keyframes bump{30%{transform:scale(1.35);background:var(--yellow)}}
 
 /* ---------- Question ---------- */
-#q .body{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:minmax(0,1fr);gap:2.4vh 2.2vw;padding:1vh 3vw 2.6vh;min-height:0}
-.qcard{background:var(--card);border-radius:22px;padding:3vh 3vw;align-self:center;
+#q .body{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:2.4vh 2vw;padding:.6vh 2vw 2.2vh;min-height:0}
+.qcard{background:var(--card);border-radius:22px;padding:2.6vh 2.6vw;align-self:stretch;justify-content:flex-start;
   box-shadow:calc(var(--sh) * 1.5) calc(var(--sh) * 1.5) 0 var(--ink);
   text-align:center;display:flex;flex-direction:column;gap:2vh;max-height:100%;overflow:auto}
 #q.on .qcard{animation:cardIn .4s var(--ease)}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.qnum{align-self:center;background:var(--yellow);font-family:var(--display);font-weight:800;font-size:clamp(16px,2.8vh,30px);padding:.12em .9em 0;border-radius:10px}
-.qtext{font-family:var(--display);font-size:clamp(24px,5.2vh,60px);font-weight:700;line-height:1.18;text-wrap:balance}
+.qnum{margin-bottom:9vh;align-self:center;background:var(--yellow);font-family:var(--display);font-weight:800;font-size:clamp(20px,4vh,46px);padding:.12em .9em 0;border-radius:10px}
+.qtext{font-family:var(--display);font-size:calc(clamp(30px,8.6vh,112px) * var(--qk,1));font-weight:700;line-height:1.16;text-wrap:balance;flex:none}
 .qtext .scr{display:flex;gap:.3em;justify-content:center;flex-wrap:wrap;margin-top:2vh}
 .qtext .scr span{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;height:1.5em;padding:.1em .2em 0;
   background:var(--card);border:var(--bw) solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);font-weight:800;text-transform:uppercase}
 #q.free .qtext .scr{margin:2.2vh 0 .6vh}
 .qimg{max-height:22vh;max-width:100%;object-fit:contain;align-self:center;border-radius:12px;border:var(--bw) solid var(--ink)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.4vw;text-align:left}
-.opt{display:flex;align-items:center;gap:.7em;background:var(--card);padding:1.1vh 1vw;min-height:7.5vh;
-  font-size:clamp(17px,3.2vh,38px);font-weight:800;line-height:1.2;text-align:left;box-shadow:4px 4px 0 var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2vh 1.6vw;text-align:left;flex:1 1 auto;min-height:min-content;align-content:center}
+.opt{display:flex;align-items:center;gap:.7em;background:var(--card);padding:1.4vh 1.2vw;min-height:14vh;
+  font-size:calc(clamp(22px,6.2vh,76px) * var(--qk,1));font-weight:800;line-height:1.2;text-align:left;box-shadow:4px 4px 0 var(--ink)}
 .opt .L{flex:none;width:1.75em;height:1.75em;border-radius:9px;display:grid;place-items:center;background:var(--yellow);
   border:var(--bw) solid var(--ink);font-family:var(--display);font-weight:800;font-size:.85em;padding-top:.1em}
 .opt .blank{flex:1;align-self:flex-end;margin:0 .4em .6em 0;border-bottom:3px dashed #cdbf9e}
@@ -247,14 +247,17 @@ body.xmas .garland,#end .garland{display:block}
 @keyframes okPop{40%{transform:scale(1.03)}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 /* ---------- đuổi hình bắt chữ & sắp xếp chữ: letter boxes, no A–D (#q.free) ---------- */
-.word{display:none;flex-wrap:nowrap;justify-content:center;gap:1.2vh 2vw;margin-top:2.6vh;
-  --cs:min(6.6vh, calc((100cqw - (var(--w) - 1) * 2vw) / (var(--n) * 1.16)))}
+.word{display:none;flex-wrap:nowrap;justify-content:center;gap:1.2vh 1.4vw;margin-top:2.6vh;
+  --cs:min(calc(14vh * var(--qk,1)), calc((100cqw - (var(--w) - 1) * 1.4vw) / (var(--n) * 1.12)))}
 #q.free .word{display:flex}
+#q.free .word{flex:1 1 auto;align-items:center;margin-top:0}
 #q.free .opts,#q.free .answer{display:none}
 #q.free .qcard{container-type:inline-size}
-#q.pic .qimg{height:40vh;max-height:none;width:auto;max-width:100%}
-#q.pic .qtext{font-size:clamp(20px,3.8vh,44px)}
-.word .w{display:flex;gap:calc(var(--cs) * .12)}
+/* ảnh gốc 4:3 có nhiều viền trắng: khung rộng + cover để cắt viền, hình to hơn */
+#q.pic .qimg{flex:1 1 0;min-height:0;height:auto;max-height:none;width:66%;max-width:100%;object-fit:cover;object-position:50% 50%}
+#q.pic .qtext{font-size:calc(clamp(30px,7vh,84px) * var(--qk,1));flex:0 0 auto}
+#q.pic .word{flex:0 0 auto;margin-top:1vh}
+.word .w{display:flex;gap:calc(var(--cs) * .08)}
 .word .ch{width:var(--cs);height:calc(var(--cs) * 1.16);display:flex;align-items:center;justify-content:center;
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:10px;box-shadow:0 calc(var(--sh) * .6) 0 var(--ink);
   font-family:var(--display);font-weight:800;font-size:calc(var(--cs) * .7);color:transparent;padding-top:.08em;
@@ -264,21 +267,23 @@ body.xmas .garland,#end .garland{display:block}
 .word:not(.on) .ch:not(.open):hover{background:#fff;transform:translateY(-3px)}
 .answer{border-top:var(--bw) dashed #cdbf9e;padding-top:2.2vh;display:none}
 .answer.on{display:block;animation:cardIn .35s var(--ease)}
-.answer .lbl{display:inline-block;font-size:clamp(13px,1.9vh,20px);font-weight:900;color:#fff;background:var(--green);padding:.15em .7em;border-radius:8px}
-.answer .a{font-family:var(--display);font-size:clamp(22px,4vh,46px);font-weight:800;color:var(--green-d);margin-top:.6vh;text-wrap:balance}
-.answer .x{margin:1.2vh auto 0;max-width:64ch;font-size:clamp(15px,2.5vh,27px);color:var(--muted);line-height:1.45;font-weight:700}
+.answer .lbl{display:inline-block;font-size:clamp(15px,2.4vh,28px);font-weight:900;color:#fff;background:var(--green);padding:.15em .7em;border-radius:8px}
+.answer .a{font-family:var(--display);font-size:calc(clamp(28px,6.8vh,80px) * var(--qk,1));font-weight:800;color:var(--green-d);margin-top:.6vh;text-wrap:balance}
+.answer .x{margin:1.2vh auto 0;max-width:64ch;font-size:calc(clamp(18px,3.7vh,44px) * var(--qk,1));color:var(--muted);line-height:1.45;font-weight:700}
 
-.controls{display:flex;flex-direction:column;gap:2.6vh;align-items:stretch;justify-content:center;width:clamp(180px,17vw,280px)}
+/* đồng hồ + nút đáp án nằm trên hàng đầu của thẻ để thẻ trải hết chiều ngang */
+.controls{position:absolute;z-index:2;left:calc(2vw + 2.6vw);right:calc(2vw + 2.6vw);top:calc(.6vh + 2.6vh);display:flex;flex-direction:row;align-items:center;justify-content:space-between;pointer-events:none}
+.controls>*{pointer-events:auto}
 .controls .btn{justify-content:center}
-.timer{position:relative;align-self:center;margin-bottom:3vh;width:clamp(110px,19vh,200px);height:clamp(110px,19vh,200px);cursor:pointer;border-radius:50%;background:var(--card);padding:clamp(5px,.8vh,9px)}
+.timer{position:relative;order:2;width:clamp(100px,17vh,190px);height:clamp(100px,17vh,190px);cursor:pointer;border-radius:50%;background:var(--card);padding:clamp(5px,.8vh,9px)}
 .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
 .timer #ring{transition:stroke-dashoffset 1s linear,stroke .3s}
 .timer .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;
-  font-size:clamp(34px,7vh,76px);padding-top:.12em;font-variant-numeric:tabular-nums}
+  font-size:clamp(32px,7.6vh,84px);padding-top:.12em;font-variant-numeric:tabular-nums}
 .timer.low .n{color:var(--red)}
 .timer.over .n{color:#b9aa86}
 .timer.over #ring{stroke:#b9aa86}
-.timer .hint{position:absolute;left:-30px;right:-30px;bottom:calc(-2.8vh - var(--sh));text-align:center;font-size:clamp(11px,1.5vh,15px);color:var(--muted);font-weight:800}
+.timer .hint{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;text-align:right;font-size:clamp(11px,1.5vh,15px);color:var(--muted);font-weight:800}
 
 /* ---------- reward burst: paper confetti in the four scarf colours ---------- */
 .fx{position:fixed;left:0;top:0;pointer-events:none;z-index:30;will-change:transform;animation:fly 1.2s cubic-bezier(.15,.7,.3,1) forwards}
@@ -440,43 +445,43 @@ const IMG = {                       // hình đuổi hình bắt chữ, nằm tr
 };
 const TOPICS = [
  {id:"t1", color:"var(--t1)", tag:"Chủ đề 1", name:"Cùng Nhau Dấn Thân Loan Báo Tin Mừng", short:"Chủ đề năm học 2026", qs:[
-  ["Chủ đề năm học Giáo lý 2026–2027 là gì?","Cùng nhau dấn thân loan báo Tin Mừng.",""],
-  ["Loan báo Tin Mừng có nghĩa là gì?","Rao giảng Tin Mừng và đem Chúa đến với mọi người.","Chúng ta có thể nói về Chúa và giúp người khác nhận biết tình yêu của Ngài."],
-  ["Ai là người đã sai các Tông Đồ đi loan báo Tin Mừng?","Chúa Giêsu.","Trước khi về trời, Chúa Giêsu trao cho các môn đệ sứ mạng tiếp tục đem Tin Mừng đến cho mọi người."],
-  ["Các Tông Đồ đã làm gì sau khi được Chúa Giêsu sai đi?","Đi rao giảng Tin Mừng.","Các Tông Đồ đã can đảm lên đường, kể cho mọi người nghe về Chúa Giêsu."],
-  ["Chúng ta có thể loan báo Tin Mừng ở đâu?","Trong gia đình, trường học và nơi chúng ta sinh sống.","Bất cứ nơi nào chúng ta hiện diện, chúng ta đều có thể đem tình yêu Chúa đến cho người khác."],
-  ["Khi ăn cơm cùng bạn bè, chúng ta có thể làm gì để thể hiện mình là người Công giáo?","Làm dấu Thánh Giá và đọc kinh trước khi ăn.","Đây là cách tuyên xưng đức tin và thể hiện lòng biết ơn Chúa."],
-  ["Người loan báo Tin Mừng cần có thái độ như thế nào?","Yêu thương, vui vẻ, khiêm nhường và can đảm.","Chúng ta cần sống tốt để mọi người nhận ra tình yêu của Chúa qua hành động của mình."],
-  ["Lời Chúa của chủ đề năm học: “Anh em hãy đi khắp tứ phương thiên hạ, …………… cho mọi loài thọ tạo.”","Loan báo Tin Mừng",""],
+  ["Chủ đề năm học Giáo lý 2026–2027 là gì?","Cùng nhau dấn thân loan báo Tin Mừng",""],
+  ["Loan báo Tin Mừng có nghĩa là gì?","Rao giảng Tin Mừng và đem Chúa đến với mọi người",""],
+  ["Loan báo Tin Mừng có nhất thiết phải làm những việc lớn lao không?","Không, có thể bắt đầu từ những việc nhỏ bé",""],
+  ["Ai là người đã sai các Tông Đồ đi loan báo Tin Mừng?","Chúa Giêsu",""],
+  ["Các Tông Đồ đã làm gì sau khi được Chúa Giêsu sai đi?","Đi rao giảng Tin Mừng",""],
+  ["Chúng ta có thể loan báo Tin Mừng ở đâu?","Trong gia đình, trường học và nơi chúng ta sinh sống",""],
+  ["Khi dùng bữa cùng bạn bè, chúng ta có thể làm gì để thể hiện mình là người Công giáo?","Làm dấu Thánh Giá và đọc kinh trước khi ăn",""],
+  ["Người loan báo Tin Mừng cần có thái độ như thế nào?","Yêu thương, vui vẻ, khiêm nhường và can đảm",""],
+  ["Điền vào chỗ trống: “Anh em hãy đi khắp tứ phương thiên hạ, …………… cho mọi loài thọ tạo.”","Loan báo Tin Mừng",""],
   ["Sắp xếp các chữ đúng vị trí:|ấ / h / n / d / â / t / n","Dấn thân",""],
-  ["Chúa Giêsu muốn chúng ta đem Tin Mừng đến cho bao nhiêu người?","Tất cả mọi người.","Chúa Giêsu muốn mọi người đều được nghe và đón nhận Tin Mừng."],
-  ["Chúng ta có thể loan báo Tin Mừng bằng những cách nào?","Bằng lời nói và việc làm tốt.","Chúng ta có thể nói về Chúa và thể hiện tình yêu Chúa qua những hành động hằng ngày."],
-  ["Loan báo Tin Mừng có phải chỉ dành riêng cho các linh mục và tu sĩ không?","Không, tất cả mọi người Kitô hữu đều được mời gọi.","Mỗi người đều có thể trở thành sứ giả Tin Mừng bằng chính đời sống của mình."],
-  ["Muốn loan báo Tin Mừng, trước hết chúng ta cần biết yêu mến ai?","Yêu mến Chúa Giêsu.","Khi yêu mến Chúa, chúng ta sẽ muốn sống theo lời Ngài và chia sẻ tình yêu ấy với mọi người."],
+  ["Chúa Giêsu muốn chúng ta đem Tin Mừng đến cho bao nhiêu người?","Tất cả mọi người",""],
+  ["Chúng ta có thể loan báo Tin Mừng bằng những cách nào?","Bằng lời nói và việc làm tốt",""],
+  ["Loan báo Tin Mừng có phải chỉ dành riêng cho các linh mục và tu sĩ không?","Không, tất cả mọi người Kitô hữu đều được mời gọi",""],
+  ["Muốn loan báo Tin Mừng, trước hết chúng ta cần biết yêu mến ai?","Chúa Giêsu",""],
   ["Sắp xếp các chữ đúng vị trí:|m / i / t / ừ / n / g / n","Tin mừng",""],
-  ["Loan báo Tin Mừng có nhất thiết phải làm những việc lớn lao không?","Không, có thể bắt đầu từ những việc nhỏ bé.","Một nụ cười, lời chào hay hành động giúp đỡ cũng có thể làm cho người khác cảm nhận được tình yêu Chúa."],
-  ["Chúng ta học hỏi Giáo lý để làm gì?","Để biết Chúa, yêu Chúa và sống theo lời Chúa.","Khi hiểu biết về Chúa, chúng ta sẽ biết cách sống tốt đẹp và làm chứng cho Chúa."],
+  ["Chúng ta học hỏi Giáo lý để làm gì?","Để biết Chúa, yêu Chúa và sống theo lời Chúa",""],
   ["Đuổi hình bắt chữ","Loan báo Tin Mừng","","a"]
  ]},
  {id:"t2", color:"var(--t2)", tag:"Chủ đề 2", name:"Mừng Lễ Giáng Sinh", short:"Mùa Giáng Sinh", qs:[
-  ["Chúa Giêsu sinh ra ở thành ……………, miền ……………","Bê-lem, miền Giu-đa","Mt 2, 6: Phần ngươi, hỡi Bê-lem, miền đất Giu-đa, ngươi đâu phải là thành nhỏ nhất của Giu-đa, vì ngươi là nơi vị lãnh tụ chăn dắt Ít-ra-en dân Ta sẽ ra đời."],
-  ["Chúa Giêsu thuộc dòng dõi ……………","Vua Đa-vít","Lc 2, 1 và 4: Thời ấy, hoàng đế Au-gút-tô ra chiếu chỉ, truyền kiểm tra dân số trong khắp cả thiên hạ… Bởi thế, ông Giuse từ thành Na-da-rét, miền Ga-li-lê lên thành vua Đa-vít tức là Bê-lem, miền Giu-đa, vì ông thuộc gia đình dòng tộc vua Đa-vít."],
-  ["Sứ thần truyền tin cho Đức Maria tên là gì?","Sứ thần Gáp-ri-en","Lc 1, 26-27: Bà Ê-li-sa-bét có thai được sáu tháng, thì Thiên Chúa sai sứ thần Gáp-ri-en đến một thành miền Ga-li-lê, gọi là Na-da-rét, gặp một trinh nữ đã thành hôn với một người tên là Giu-se, thuộc dòng dõi vua Đa-vít."],
-  ["Sau khi được sứ thần báo tin, Đức Maria đã lên đường thăm ai?","Bà Ê-li-sa-bét","Lc 1, 39-40: Hồi ấy, bà Maria vội vã lên đường, đến miền núi, vào một thành thuộc chi tộc Giu-đa. Bà vào nhà ông Da-ca-ri-a và chào hỏi bà Ê-li-sa-bét."],
-  ["Có những ai đến thăm Hài Nhi Giêsu?","Ba nhà chiêm tinh và các mục đồng","Lc 2, 8-17: Sứ thần Chúa báo cho các mục đồng rằng Đấng Cứu Độ đã đến trần gian; họ liền đi sang Bê-lem gặp Hài Nhi Giêsu.<br>Mt 2, 1-6: Ba nhà chiêm tinh từ phương đông đến vì thấy một ngôi sao lạ dẫn đường đến Bê-lem."],
-  ["Ba nhà chiêm tinh tặng Hài Nhi những gì?","Vàng, nhũ hương, mộc dược","Mt 2, 11: Họ vào nhà, thấy Hài Nhi với thân mẫu là bà Maria, liền sấp mình thờ lạy Người. Rồi họ mở bảo tráp, lấy vàng, nhũ hương và mộc dược mà dâng tiến.<br>Ba món quà tượng trưng cho 3 sứ vụ của Chúa Giêsu: tư tế, ngôn sứ và vương đế."],
-  ["“Này đây, Trinh Nữ sẽ thụ thai và sinh hạ một con trai, người ta sẽ gọi tên con trẻ là ……………, nghĩa là ……………” (Mt 1, 23)","“Em-ma-nu-en”, nghĩa là “Thiên-Chúa-ở-cùng-chúng-ta”","Đây là lời sứ thần nói khi truyền tin cho Thánh Giuse, được thuật lại ở Tin Mừng theo Thánh Mát-thêu."],
-  ["Khi bị vua Hê-rô-đê truy bắt, Thánh Giuse đã đưa gia đình đi trốn ở đâu?","Ai Cập","Mt 2, 13-14: Sứ thần Chúa hiện ra báo mộng cho ông Giu-se: “Này ông, dậy đem Hài Nhi và mẹ Người trốn sang Ai-cập, và cứ ở đó cho đến khi tôi báo lại, vì vua Hê-rô-đê sắp tìm giết Hài Nhi đấy!” Ông Giu-se liền trỗi dậy, và đang đêm, đưa Hài Nhi và mẹ Người trốn sang Ai-cập."],
-  ["Chúa Giêsu sinh sống và lớn lên ở làng ……………, miền ……………","Làng Na-da-rét, miền Ga-li-lê","Mt 2, 19-23: Sau khi vua Hê-rô-đê băng hà, sứ thần Chúa báo mộng cho ông Giu-se hãy về Ít-ra-en. Ông lui về miền Ga-li-lê, và đến ở tại một thành gọi là Na-da-rét, để ứng nghiệm lời các ngôn sứ: Người sẽ được gọi là người Na-da-rét."],
-  ["Lễ Giáng Sinh là ngày mấy?","Ngày 25/12","Ngày 24/12 là Vọng Giáng Sinh. Ngày lễ chính thức là 25/12."],
-  ["Đức Mẹ Maria mang thai nhờ quyền năng của ai?","Quyền năng của Chúa Thánh Thần","Tin Mừng theo Thánh Mát-thêu thuật lại rằng sứ thần khi truyền tin cho Thánh Giuse đã nói người con mà Đức Maria đang cưu mang là do quyền năng Chúa Thánh Thần."],
-  ["Khi sứ thần truyền tin, Đức Mẹ đã đáp lại như thế nào?","“Xin vâng”","Đức Maria đã nói: “Vâng, tôi đây là nữ tỳ của Chúa, xin Chúa cứ làm cho tôi như lời sứ thần nói.” (Lc 1, 38)"],
-  ["Chúa Giêsu đến trần gian để làm gì?","Để cứu độ nhân loại.","Tin Mừng theo Thánh Mát-thêu thuật lại rằng Chúa Giêsu đến để cứu con người khỏi tội lỗi. Vì yêu thương chúng ta, Chúa đã chấp nhận xuống thế làm người."],
+  ["Chúa Giêsu sinh ra ở thành ……………, miền ……………","Bê-lem, miền Giu-đa",""],
+  ["Chúa Giêsu thuộc dòng dõi ……………","Vua Đa-vít",""],
+  ["Sứ thần truyền tin cho Đức Maria tên là gì?","Gáp-ri-en",""],
+  ["Sau khi được sứ thần báo tin, Đức Maria đã lên đường thăm ai?","Bà Ê-li-sa-bét",""],
+  ["Có những ai đến thăm Hài Nhi Giêsu?","Ba nhà chiêm tinh và các mục đồng",""],
+  ["Ba nhà chiêm tinh tặng Hài Nhi những gì?","Vàng, nhũ hương và mộc dược",""],
+  ["Tên “Em-ma-nu-en” có nghĩa là gì?","Thiên Chúa ở cùng chúng ta",""],
+  ["Khi bị vua Hê-rô-đê truy bắt, Thánh Giuse đã đưa gia đình đi trốn ở đâu?","Ai Cập",""],
+  ["Chúa Giêsu sinh sống và lớn lên ở làng ……………, miền ……………","Làng Na-da-rét, miền Ga-li-lê",""],
+  ["Lễ Giáng Sinh là ngày mấy?","Ngày 25/12",""],
+  ["Đức Mẹ Maria mang thai nhờ quyền năng của ai?","Chúa Thánh Thần",""],
+  ["Khi sứ thần truyền tin, Đức Mẹ đã đáp lại như thế nào?","“Xin vâng”",""],
+  ["Chúa Giêsu đến trần gian để làm gì?","Để cứu độ nhân loại",""],
   ["Gia Đình Thánh Gia gồm những ai?","Hài Nhi Giêsu, Đức Mẹ Maria và Thánh Giuse",""],
-  ["Các nhà chiêm tinh đã nhìn thấy dấu hiệu gì để tìm đến Chúa Giêsu?","Một ngôi sao lạ.","<i>“Đức Vua dân Do-thái mới sinh, hiện ở đâu? Chúng tôi đã thấy vì sao của Người xuất hiện bên Phương Đông, nên chúng tôi đến bái lạy Người.”</i>"],
+  ["Các nhà chiêm tinh đã nhìn thấy dấu hiệu gì để tìm đến Chúa Giêsu?","Một ngôi sao lạ",""],
   ["Sắp xếp các chữ đúng vị trí:|n / a / g / s / ô / o / i","Ngôi sao",""],
   ["Sắp xếp các chữ đúng vị trí:|g / á / g / n / i / i / s / h / n","Giáng sinh",""],
-  ["Các thiên thần đã loan báo tin vui nào cho các mục đồng?","Đấng Cứu Độ đã sinh ra.","<i>“Anh em đừng sợ. Này tôi báo cho anh em một tin mừng trọng đại, cũng là tin mừng cho toàn dân: Hôm nay, một Đấng Cứu Độ đã sinh ra cho anh em trong thành vua Đa-vít, Người là Đấng Ki-tô Đức Chúa.”</i>"],
+  ["Các thiên thần đã loan báo tin vui nào cho các mục đồng?","Đấng Cứu Độ đã sinh ra",""],
   ["Đuổi hình bắt chữ","Thiên thần truyền tin","","b"],
   ["Đuổi hình bắt chữ","Ngôi sao dẫn đường","","c"]
  ]}
@@ -484,45 +489,52 @@ const TOPICS = [
 /* ===== ĐÁP ÁN SAI cho câu trắc nghiệm =====
    Mỗi câu điền 3 đáp án sai vào giữa dấu "". Để trống "" thì ô đó hiện dòng gạch chấm.
    Số bên trái = số ô trên bảng. Đáp án đúng lấy tự động từ danh sách câu hỏi ở trên. */
+/* ===== VỊ TRÍ ĐÁP ÁN ĐÚNG theo file câu hỏi: 0=A, 1=B, 2=C, 3=D =====
+   Số bên trái = số câu (1-based). Lấy từ file "CÂU HỎI SINH HOẠT ẤU 3.pdf". Câu nào không ghi ở đây (sắp xếp chữ, đuổi hình, câu chưa có đáp án sai) thì game tự xoay vòng.
+   Các đáp án sai trong WRONG phải để đúng thứ tự như trong file (bỏ đáp án đúng ra). */
+const POS = {
+ t1:{ 1:0, 2:1, 3:0, 4:2, 5:0, 6:2, 7:0, 8:1, 9:1, 11:2, 12:0, 13:1, 14:2, 16:1 },
+ t2:{ 1:1, 2:0, 3:2, 4:0, 5:1, 6:2, 7:0, 8:0, 10:2, 11:0, 12:1, 13:1, 14:0, 15:1, 18:1 }
+};
 const WRONG = {
  t1:{
-  1:["","",""],  // Chủ đề năm học Giáo lý 2026–2027 là gì?
-  2:["","",""],  // Loan báo Tin Mừng có nghĩa là gì?
-  3:["","",""],  // Ai là người đã sai các Tông Đồ đi loan báo Tin Mừng?
-  4:["","",""],  // Các Tông Đồ đã làm gì sau khi được Chúa Giêsu sai đi?
-  5:["","",""],  // Chúng ta có thể loan báo Tin Mừng ở đâu?
-  6:["","",""],  // Khi ăn cơm cùng bạn bè, chúng ta có thể làm gì để thể hiệ…
-  7:["","",""],  // Người loan báo Tin Mừng cần có thái độ như thế nào?
-  8:["","",""],  // Lời Chúa của chủ đề năm học: “Anh em hãy đi khắp tứ phươn…
-  9:["","",""],  // Sắp xếp các chữ đúng vị trí:
-  10:["","",""], // Chúa Giêsu muốn chúng ta đem Tin Mừng đến cho bao nhiêu n…
-  11:["","",""], // Chúng ta có thể loan báo Tin Mừng bằng những cách nào?
-  12:["","",""], // Loan báo Tin Mừng có phải chỉ dành riêng cho các linh mục…
-  13:["","",""], // Muốn loan báo Tin Mừng, trước hết chúng ta cần biết yêu m…
-  14:["","",""], // Sắp xếp các chữ đúng vị trí:
-  15:["","",""], // Loan báo Tin Mừng có nhất thiết phải làm những việc lớn l…
-  16:["","",""], // Chúng ta học hỏi Giáo lý để làm gì?
+  1:["Cùng nhau dấn thân theo Đức Kitô","",""],  // Chủ đề năm học Giáo lý 2026–2027 là gì?
+  2:["Dọn dẹp nhà cửa và sắp xếp sách vở gọn gàng","",""],  // Loan báo Tin Mừng có nghĩa là gì?
+  3:["Có, phải làm việc thật lớn","",""], // Loan báo Tin Mừng có nhất thiết phải làm những việc lớn l…
+  4:["Thánh Phêrô","Mẹ Maria",""],  // Ai là người đã sai các Tông Đồ đi loan báo Tin Mừng?
+  5:["Trở về quê và không làm gì","Sợ hãi, đóng kín cửa trốn trong nhà không dám gặp ai",""],  // Các Tông Đồ đã làm gì sau khi được Chúa Giêsu sai đi?
+  6:["Chỉ ở nhà thờ","Chỉ ở trường học",""],  // Chúng ta có thể loan báo Tin Mừng ở đâu?
+  7:["Nói chuyện thật lớn","Ăn thật nhanh",""],  // Khi dùng bữa cùng bạn bè, chúng ta có thể làm gì để thể hiệ…
+  8:["Kiêu căng và nóng giận","Chỉ quan tâm đến bản thân",""],  // Người loan báo Tin Mừng cần có thái độ như thế nào?
+  9:["Cầu nguyện","Ca hát",""],  // Điền vào chỗ trống: “Anh em hãy đi khắp tứ phươn…
+  10:["","",""],  // Sắp xếp các chữ đúng vị trí:
+  11:["Chỉ người thân trong gia đình","Chỉ những người đang đi lễ",""], // Chúa Giêsu muốn chúng ta đem Tin Mừng đến cho bao nhiêu n…
+  12:["Bằng cách đọc truyện","Bằng cách chăm chỉ chơi game",""], // Chúng ta có thể loan báo Tin Mừng bằng những cách nào?
+  13:["Có, chỉ linh mục mới được loan báo","Có, chỉ tu sĩ mới được loan báo",""], // Loan báo Tin Mừng có phải chỉ dành riêng cho các linh mục…
+  14:["Các bạn trong lớp","Chính mình",""], // Muốn loan báo Tin Mừng, trước hết chúng ta cần biết yêu m…
+  15:["","",""], // Sắp xếp các chữ đúng vị trí:
+  16:["Để được điểm cao","Để thuộc thật nhiều câu chữ",""], // Chúng ta học hỏi Giáo lý để làm gì?
   17:["","",""], // Đuổi hình bắt chữ
  },
  t2:{
-  1:["","",""],  // Chúa Giêsu sinh ra ở thành ……………, miền ……………
-  2:["","",""],  // Chúa Giêsu thuộc dòng dõi ……………
-  3:["","",""],  // Sứ thần truyền tin cho Đức Maria tên là gì?
-  4:["","",""],  // Sau khi được sứ thần báo tin, Đức Maria đã lên đường thăm…
-  5:["","",""],  // Có những ai đến thăm Hài Nhi Giêsu?
-  6:["","",""],  // Ba nhà chiêm tinh tặng Hài Nhi những gì?
-  7:["","",""],  // “Này đây, Trinh Nữ sẽ thụ thai và sinh hạ một con trai, n…
-  8:["","",""],  // Khi bị vua Hê-rô-đê truy bắt, Thánh Giuse đã đưa gia đình…
+  1:["Na-da-rét, miền Ga-li-lê","Giê-ru-sa-lem, miền Sa-ma-ri",""],  // Chúa Giêsu sinh ra ở thành ……………, miền ……………
+  2:["Vua Sa-lô-môn","Ông Mô-sê",""],  // Chúa Giêsu thuộc dòng dõi ……………
+  3:["Mi-ca-en","Ra-pha-en",""],  // Sứ thần truyền tin cho Đức Maria tên là gì?
+  4:["Bà Anna","Bà Mác-ta",""],  // Sau khi được sứ thần báo tin, Đức Maria đã lên đường thăm…
+  5:["Chỉ có các mục đồng","Chỉ có ba nhà chiêm tinh",""],  // Có những ai đến thăm Hài Nhi Giêsu?
+  6:["Bánh, sữa và mật ong","Vàng, bạc và đá quý",""],  // Ba nhà chiêm tinh tặng Hài Nhi những gì?
+  7:["Chúa là Đấng quyền năng","Đấng Cứu Độ đã sinh ra",""],  // “Này đây, Trinh Nữ sẽ thụ thai và sinh hạ một con trai, n…
+  8:["Na-da-rét","Bê-lem",""],  // Khi bị vua Hê-rô-đê truy bắt, Thánh Giuse đã đưa gia đình…
   9:["","",""],  // Chúa Giêsu sinh sống và lớn lên ở làng ……………, miền ……………
-  10:["","",""], // Lễ Giáng Sinh là ngày mấy?
-  11:["","",""], // Đức Mẹ Maria mang thai nhờ quyền năng của ai?
-  12:["","",""], // Khi sứ thần truyền tin, Đức Mẹ đã đáp lại như thế nào?
-  13:["","",""], // Chúa Giêsu đến trần gian để làm gì?
-  14:["","",""], // Gia Đình Thánh Gia gồm những ai?
-  15:["","",""], // Các nhà chiêm tinh đã nhìn thấy dấu hiệu gì để tìm đến Ch…
+  10:["Ngày 24/12","Ngày 01/01",""], // Lễ Giáng Sinh là ngày mấy?
+  11:["Thánh Giuse","Sứ thần Gáp-ri-en",""], // Đức Mẹ Maria mang thai nhờ quyền năng của ai?
+  12:["“Con không thể”","“Để con suy nghĩ”",""], // Khi sứ thần truyền tin, Đức Mẹ đã đáp lại như thế nào?
+  13:["Để làm vua cai trị trần gian","",""], // Chúa Giêsu đến trần gian để làm gì?
+  14:["Chúa Giêsu, các Tông Đồ và Đức Mẹ","Đức Mẹ Maria, bà Ê-li-sa-bét và Thánh Giuse",""], // Gia Đình Thánh Gia gồm những ai?
+  15:["Một đám mây sáng","Một cột lửa",""], // Các nhà chiêm tinh đã nhìn thấy dấu hiệu gì để tìm đến Ch…
   16:["","",""], // Sắp xếp các chữ đúng vị trí:
   17:["","",""], // Sắp xếp các chữ đúng vị trí:
-  18:["","",""], // Các thiên thần đã loan báo tin vui nào cho các mục đồng?
+  18:["Một vị vua trần thế đã sinh ra","Một ngôi sao mới xuất hiện",""], // Các thiên thần đã loan báo tin vui nào cho các mục đồng?
   19:["","",""], // Đuổi hình bắt chữ
   20:["","",""], // Đuổi hình bắt chữ
  },
@@ -705,6 +717,13 @@ function addFlower(k,d){
   else{beep(180,.22,"square",.12);document.querySelectorAll(`.row-sc[data-k="${k}"],.ri[data-k="${k}"]`).forEach(b=>b.classList.add("drop"))}
 }
 
+/* co chữ vừa khung: câu dài hoặc mở đáp án thì thu nhỏ dần đến khi thẻ không phải cuộn */
+function fitQ(){
+  const c=document.querySelector("#q .qcard");if(!c||!$("q").classList.contains("on")) return;
+  let k=1;c.style.setProperty("--qk",k);
+  while(c.scrollHeight>c.clientHeight+1&&k>.45){k-=.04;c.style.setProperty("--qk",k.toFixed(2))}
+}
+addEventListener("resize",fitQ);
 function openQ(i){
   curQ=i;const q=cur.qs[i];
   $("qTopic").innerHTML=`<span class="tag" style="background:${cur.color}">${cur.tag}</span><span class="nm">${cur.name}</span>`;
@@ -724,7 +743,7 @@ function openQ(i){
   $("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickOpt(+b.dataset.k,b));
   $("aText").innerHTML=`${LET[pos]}. ${q[1]}`;$("xText").innerHTML=q[2]||"";
   $("ans").classList.remove("on");$("rail").classList.remove("give");paintAnsBtn(false);
-  renderTeams();resetQTimer();show("q");
+  renderTeams();resetQTimer();show("q");fitQ();
   if(!S.done[cur.id].includes(i)){S.done[cur.id].push(i);save()}
   // đồng hồ câu không tự chạy: MC đọc đề xong mới bấm (hoặc Space) để bắt đầu
   if(!topicRunning) toggleTopic(true);
@@ -732,8 +751,10 @@ function openQ(i){
 /* ---------- trắc nghiệm A/B/C/D ---------- */
 const LET="ABCD";let curPos=0;
 function buildOpts(i){
-  const w=(((WRONG[cur.id]||{})[i+1])||[]).concat(["","",""]).slice(0,3);
-  const pos=(i*3+(cur.id==="t2"?1:0))%4;          // vị trí đáp án đúng xoay vòng A/B/C/D
+  let w=(((WRONG[cur.id]||{})[i+1])||[]).concat(["","",""]).slice(0,3);
+  if(w.some(x=>x)) w=w.filter(x=>x);               // câu chỉ có 2–3 đáp án (theo bộ câu hỏi) thì không hiện ô trống
+  const fixed=(POS[cur.id]||{})[i+1];                 // có ghi trong POS thì theo đúng file
+  const pos=Math.min(fixed!=null?fixed:(i*3+(cur.id==="t2"?1:0))%(w.length+1),w.length);  // chưa ghi thì xoay vòng A/B/C/D
   const o=[...w];o.splice(pos,0,cur.qs[i][1]);return {o,pos};
 }
 function pickOpt(k,b){
@@ -761,7 +782,7 @@ $("word").onclick=e=>{
 function toggleAnswer(){
   const a=$("ans"),on=!a.classList.contains("on");a.classList.toggle("on",on);
   if(!on) $("word").querySelectorAll(".ch.open").forEach(c=>c.classList.remove("open"));
-  paintAnsBtn(on);paintOpts(on);$("word").classList.toggle("on",on);
+  paintAnsBtn(on);paintOpts(on);$("word").classList.toggle("on",on);fitQ();
   if(on){stopQTimer();ding();burst($("q").classList.contains("free")?$("word"):($("opts").querySelector(".opt.ok")||$("aText")),30)}
 }
 
