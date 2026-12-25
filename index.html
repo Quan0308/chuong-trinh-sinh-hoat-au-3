@@ -168,7 +168,6 @@ body.in-topic .rail .clock{display:flex}
 .tile.bauble.c0{background-color:var(--yellow)} .tile.bauble.c1{background-color:var(--red)} .tile.bauble.c2{background-color:var(--blue)}
 .tile.bauble::before{content:"";position:absolute;left:50%;top:calc(var(--b) * -.12);width:calc(var(--b) * .3);height:calc(var(--b) * .16);
   transform:translateX(-50%);background:var(--yellow);border:2px solid var(--ink);border-radius:4px 4px 2px 2px}
-.tile.bauble .pic{left:50%;bottom:calc(var(--b) * -.2);transform:translateX(-50%);font-size:clamp(10px,calc(var(--b) * .16),15px);padding:.1em .45em}
 .tile.bauble.done{background-image:none;background-color:var(--paper-2);color:#b9aa86}
 .tile.bauble.done::before{background:var(--paper-2);border-color:#b9aa86}
 .tile{position:relative;color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(30px,9vh,108px);line-height:1;
@@ -176,11 +175,8 @@ body.in-topic .rail .clock{display:flex}
 .tile.c0{background:var(--yellow);color:var(--ink);text-shadow:none}
 .tile.c1{background:var(--red)} .tile.c2{background:var(--blue)} .tile.c3{background:var(--green)}
 .tile .n{padding-top:.08em}
-.tile .pic{position:absolute;left:.5em;bottom:.5em;font-family:"Nunito",sans-serif;font-size:clamp(11px,1.6vh,16px);font-weight:900;
-  display:inline-flex;align-items:center;gap:.35em;background:#fff;color:var(--ink);text-shadow:none;padding:.15em .55em;border:2px solid var(--ink);border-radius:7px}
 .tile.done{background:var(--paper-2);color:#b9aa86;text-shadow:none;box-shadow:none;border-style:dashed;border-color:#b9aa86}
 .tile.done:hover{transform:none;box-shadow:none;background:#efe2c1}
-.tile.done .pic{border-color:#b9aa86;color:#9c8e6b;background:transparent}
 .tile.done::after{content:"";position:absolute;right:.3em;top:.3em;width:.3em;height:.3em;border-radius:50%;border:2px solid var(--ink);
   background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70% no-repeat}
 .tile.flip{animation:flip .5s var(--ease) forwards;z-index:2}
@@ -639,7 +635,7 @@ function renderBoard(){
   $("boardTitle").innerHTML=`<span class="tag" style="background:${cur.color}">${cur.tag}</span><span class="nm">${cur.name}</span><span class="left">còn ${left} ô</span>`;
   const g=$("grid");
   g.innerHTML=`<div class="tree" id="tree"><svg class="tree-art" id="treeArt" aria-hidden="true"></svg>`+
-    cur.qs.map((q,i)=>`<button class="tile bauble stk num c${i%4} ${S.done[cur.id].includes(i)?"done":""}" data-i="${i}" title="Chuột phải để bỏ đánh dấu">${q[3]?`<span class="pic">${I.image} Hình</span>`:""}<span class="n">${cur.start+i}</span></button>`).join("")+`</div>`;
+    cur.qs.map((q,i)=>`<button class="tile bauble stk num c${i%4} ${S.done[cur.id].includes(i)?"done":""}" data-i="${i}" title="Chuột phải để bỏ đánh dấu"><span class="n">${cur.start+i}</span></button>`).join("")+`</div>`;
   layoutTree();
   g.querySelectorAll(".tile").forEach(b=>{
     b.onclick=()=>{
