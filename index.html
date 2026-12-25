@@ -301,12 +301,13 @@ body.xmas .garland,#end .garland{display:block}
 .overlay{position:fixed;inset:0;background:rgba(255,246,227,.96);display:none;align-items:center;justify-content:center;z-index:10;flex-direction:column;gap:2vh;padding:4vh 6vw;text-align:center}
 .overlay.on{display:flex;animation:fade .2s ease}
 @keyframes fade{from{opacity:0}}
-#wrap .card{background:var(--card);border-radius:22px;padding:5vh 4vw;width:min(1200px,100%);text-align:left;
+#wrap{padding:3vh 3vw}
+#wrap .card{background:var(--card);border-radius:22px;padding:5vh 4vw;width:100%;text-align:left;
   max-height:100%;overflow:auto;box-shadow:calc(var(--sh) * 1.5) calc(var(--sh) * 1.5) 0 var(--ink);animation:cardIn .35s var(--ease)}
 #wrap .k{display:inline-block;color:#fff;background:var(--green);font-family:var(--display);font-weight:800;font-size:clamp(15px,2.3vh,24px);
   padding:.15em .7em 0;border:var(--bw) solid var(--ink);border-radius:8px}
-#wrap h2{font-family:var(--card-font);font-size:clamp(30px,6vh,68px);font-weight:400;line-height:1.12;margin:1.4vh 0 2.4vh}
-#wrap p{font-size:clamp(17px,3vh,32px);line-height:1.45;margin-bottom:1.6vh}
+#wrap h2{font-family:var(--card-font);font-size:calc(clamp(30px,8vh,96px) * var(--wk,1));font-weight:400;line-height:1.12;margin:1.4vh 0 2.4vh}
+#wrap p{font-size:calc(clamp(18px,5.2vh,62px) * var(--wk,1));line-height:1.45;margin-bottom:1.6vh}
 #wrap p b{font-weight:900;color:var(--green-d)}
 #ask .card{background:var(--card);border-radius:20px;padding:4vh 3.2vw;width:min(640px,100%);text-align:center;
   box-shadow:calc(var(--sh) * 1.5) calc(var(--sh) * 1.5) 0 var(--ink);animation:cardIn .3s var(--ease)}
@@ -804,8 +805,15 @@ function toggleQTimer(){qInt?stopQTimer():startQTimer()}
 /* ---------- đúc kết overlay ---------- */
 function openWrap(){
   $("wrapCard").innerHTML=`<div class="k">Đúc kết · ${cur.tag}</div><h2>${cur.name}</h2>${WRAP[cur.id]||""}`;
-  $("wrap").classList.add("on");
+  $("wrap").classList.add("on");fitWrap();
 }
+/* chữ đúc kết to hết cỡ, câu dài thì thu nhỏ dần đến khi khung không phải cuộn */
+function fitWrap(){
+  const c=$("wrapCard");if(!$("wrap").classList.contains("on")) return;
+  let k=1;c.style.setProperty("--wk",k);
+  while(c.scrollHeight>c.clientHeight+1&&k>.4){k-=.03;c.style.setProperty("--wk",k.toFixed(2))}
+}
+addEventListener("resize",fitWrap);
 const closeWrap=()=>$("wrap").classList.remove("on");
 
 /* ---------- 20-minute topic clock ---------- */
