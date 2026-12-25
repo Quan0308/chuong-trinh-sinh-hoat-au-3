@@ -440,11 +440,11 @@ body.xmas .garland,#end .garland{display:block}
 <script>
 const IMG = {                       // hình đuổi hình bắt chữ, nằm trong thư mục assets/
   a:"assets/loan-bao-tin-mung.jpg",     // Chủ đề 1 – câu 17
-  b:"assets/thien-than-truyen-tin.jpg", // Chủ đề 2 – câu 19
-  c:"assets/ngoi-sao-dan-duong.jpg",    // Chủ đề 2 – câu 20
+  b:"assets/thien-than-truyen-tin.jpg", // Chủ đề 2 – câu 35
+  c:"assets/ngoi-sao-dan-duong.jpg",    // Chủ đề 2 – câu 36
 };
 const TOPICS = [
- {id:"t1", color:"var(--t1)", tag:"Chủ đề 1", name:"Cùng Nhau Dấn Thân Loan Báo Tin Mừng", short:"Chủ đề năm học 2026", qs:[
+ {id:"t1", color:"var(--t1)", tag:"Chủ đề 1", start:1, name:"Cùng Nhau Dấn Thân Loan Báo Tin Mừng", short:"Chủ đề năm học 2026", qs:[
   ["Chủ đề năm học Giáo lý 2026–2027 là gì?","Cùng nhau dấn thân loan báo Tin Mừng",""],
   ["Loan báo Tin Mừng có nghĩa là gì?","Rao giảng Tin Mừng và đem Chúa đến với mọi người",""],
   ["Loan báo Tin Mừng có nhất thiết phải làm những việc lớn lao không?","Không, có thể bắt đầu từ những việc nhỏ bé",""],
@@ -463,7 +463,7 @@ const TOPICS = [
   ["Chúng ta học hỏi Giáo lý để làm gì?","Để biết Chúa, yêu Chúa và sống theo lời Chúa",""],
   ["Đuổi hình bắt chữ","Loan báo Tin Mừng","","a"]
  ]},
- {id:"t2", color:"var(--t2)", tag:"Chủ đề 2", name:"Mừng Lễ Giáng Sinh", short:"Mùa Giáng Sinh", qs:[
+ {id:"t2", color:"var(--t2)", tag:"Chủ đề 2", start:18, name:"Mừng Lễ Giáng Sinh", short:"Mùa Giáng Sinh", qs:[
   ["Chúa Giêsu sinh ra ở thành nào, miền nào?","Bê-lem, miền Giu-đa",""],
   ["Chúa Giêsu thuộc dòng dõi ai?","Vua Đa-vít",""],
   ["Sứ thần truyền tin cho Đức Maria tên là gì?","Gáp-ri-en",""],
@@ -472,7 +472,6 @@ const TOPICS = [
   ["Ba nhà chiêm tinh tặng Hài Nhi những gì?","Vàng, nhũ hương và mộc dược",""],
   ["Tên “Em-ma-nu-en” có nghĩa là gì?","Thiên Chúa ở cùng chúng ta",""],
   ["Khi bị vua Hê-rô-đê truy bắt, thánh Giuse đã đưa gia đình đi trốn ở đâu?","Ai Cập",""],
-  ["Chúa Giêsu sinh sống và lớn lên ở làng ……………, miền ……………","Làng Na-da-rét miền Ga-li-lê-a",""],
   ["Lễ Giáng Sinh là ngày mấy?","Ngày 25/12",""],
   ["Đức Mẹ Maria mang thai nhờ quyền năng của ai?","Chúa Thánh Thần",""],
   ["Khi sứ thần truyền tin, Đức Mẹ đã đáp lại như thế nào?","“Xin vâng”",""],
@@ -494,7 +493,7 @@ const TOPICS = [
    Các đáp án sai trong WRONG phải để đúng thứ tự như trong file (bỏ đáp án đúng ra). */
 const POS = {
  t1:{ 1:0, 2:1, 3:0, 4:2, 5:0, 6:2, 7:0, 8:1, 9:1, 11:2, 12:0, 13:1, 14:2, 16:1 },
- t2:{ 1:1, 2:0, 3:2, 4:0, 5:1, 6:2, 7:0, 8:0, 10:2, 11:0, 12:1, 13:1, 14:0, 15:1, 18:1 }
+ t2:{ 1:1, 2:0, 3:2, 4:0, 5:1, 6:2, 7:0, 8:0, 9:2, 10:0, 11:1, 12:1, 13:0, 14:1, 17:1 }
 };
 const WRONG = {
  t1:{
@@ -525,18 +524,17 @@ const WRONG = {
   6:["Bánh, sữa và mật ong","Vàng, bạc và đá quý",""],  // Ba nhà chiêm tinh tặng Hài Nhi những gì?
   7:["Chúa là Đấng quyền năng","Đấng Cứu Độ đã sinh ra",""],  // “Này đây, Trinh Nữ sẽ thụ thai và sinh hạ một con trai, n…
   8:["Na-da-rét","Bê-lem",""],  // Khi bị vua Hê-rô-đê truy bắt, thánh Giuse đã đưa gia đình…
-  9:["","",""],  // Chúa Giêsu sinh sống và lớn lên ở làng ……………, miền ……………
-  10:["Ngày 24/12","Ngày 01/01",""], // Lễ Giáng Sinh là ngày mấy?
-  11:["Thánh Giuse","Sứ thần Gáp-ri-en",""], // Đức Mẹ Maria mang thai nhờ quyền năng của ai?
-  12:["“Con không thể”","“Để con suy nghĩ”",""], // Khi sứ thần truyền tin, Đức Mẹ đã đáp lại như thế nào?
-  13:["Để làm vua cai trị trần gian","",""], // Chúa Giêsu đến trần gian để làm gì?
-  14:["Chúa Giêsu, các Tông Đồ và Đức Mẹ","Đức Mẹ Maria, bà Ê-li-sa-bét và Thánh Giuse",""], // Gia Đình Thánh Gia gồm những ai?
-  15:["Một đám mây sáng","Một cột lửa",""], // Các nhà chiêm tinh đã nhìn thấy dấu hiệu gì để tìm đến Ch…
+  9:["Ngày 24/12","Ngày 01/01",""], // Lễ Giáng Sinh là ngày mấy?
+  10:["Thánh Giuse","Sứ thần Gáp-ri-en",""], // Đức Mẹ Maria mang thai nhờ quyền năng của ai?
+  11:["“Con không thể”","“Để con suy nghĩ”",""], // Khi sứ thần truyền tin, Đức Mẹ đã đáp lại như thế nào?
+  12:["Để làm vua cai trị trần gian","",""], // Chúa Giêsu đến trần gian để làm gì?
+  13:["Chúa Giêsu, các Tông Đồ và Đức Mẹ","Đức Mẹ Maria, bà Ê-li-sa-bét và Thánh Giuse",""], // Gia Đình Thánh Gia gồm những ai?
+  14:["Một đám mây sáng","Một cột lửa",""], // Các nhà chiêm tinh đã nhìn thấy dấu hiệu gì để tìm đến Ch…
+  15:["","",""], // Sắp xếp các chữ đúng vị trí:
   16:["","",""], // Sắp xếp các chữ đúng vị trí:
-  17:["","",""], // Sắp xếp các chữ đúng vị trí:
-  18:["Một vị vua trần thế đã sinh ra","Một ngôi sao mới xuất hiện",""], // Các thiên thần đã loan báo tin vui nào cho các mục đồng?
+  17:["Một vị vua trần thế đã sinh ra","Một ngôi sao mới xuất hiện",""], // Các thiên thần đã loan báo tin vui nào cho các mục đồng?
+  18:["","",""], // Đuổi hình bắt chữ
   19:["","",""], // Đuổi hình bắt chữ
-  20:["","",""], // Đuổi hình bắt chữ
  },
 };
 const TOPIC_SECONDS = 20*60, Q_SECONDS = 10;   // 10 giây mỗi câu — chỉ để tham khảo, hết giờ thì đứng ở 0 và chuyển xám
@@ -641,7 +639,7 @@ function renderBoard(){
   $("boardTitle").innerHTML=`<span class="tag" style="background:${cur.color}">${cur.tag}</span><span class="nm">${cur.name}</span><span class="left">còn ${left} ô</span>`;
   const g=$("grid");
   g.innerHTML=`<div class="tree" id="tree"><svg class="tree-art" id="treeArt" aria-hidden="true"></svg>`+
-    cur.qs.map((q,i)=>`<button class="tile bauble stk num c${i%4} ${S.done[cur.id].includes(i)?"done":""}" data-i="${i}" title="Chuột phải để bỏ đánh dấu">${q[3]?`<span class="pic">${I.image} Hình</span>`:""}<span class="n">${i+1}</span></button>`).join("")+`</div>`;
+    cur.qs.map((q,i)=>`<button class="tile bauble stk num c${i%4} ${S.done[cur.id].includes(i)?"done":""}" data-i="${i}" title="Chuột phải để bỏ đánh dấu">${q[3]?`<span class="pic">${I.image} Hình</span>`:""}<span class="n">${cur.start+i}</span></button>`).join("")+`</div>`;
   layoutTree();
   g.querySelectorAll(".tile").forEach(b=>{
     b.onclick=()=>{
@@ -727,7 +725,7 @@ addEventListener("resize",fitQ);
 function openQ(i){
   curQ=i;const q=cur.qs[i];
   $("qTopic").innerHTML=`<span class="tag" style="background:${cur.color}">${cur.tag}</span><span class="nm">${cur.name}</span>`;
-  $("qNum").innerHTML=`Câu <span class="num">${i+1}</span>`;
+  $("qNum").innerHTML=`Câu <span class="num">${cur.start+i}</span>`;
   const [main,scr]=q[0].split("|");
   $("qText").innerHTML=main+(scr?`<div class="scr">${scr.split("/").map(c=>`<span>${c.trim()}</span>`).join("")}</div>`:"");
   const img=$("qImg"); if(q[3]){img.src=IMG[q[3]];img.style.display=""}else{img.removeAttribute("src");img.style.display="none"}

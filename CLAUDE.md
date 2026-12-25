@@ -40,12 +40,13 @@ There is no build step, package manager, linter or test suite.
 
 **Content data** sits at the top of the `<script>`. Edit content here, not in the rendering code.
 
-- `TOPICS`: 2 topics. `t1` has 17 questions and `t2` has 20.
+- `TOPICS`: 2 topics. `t1` has 17 questions and `t2` has 19, exactly as in the question file `~/Downloads/CÂU HỎI SINH HOẠT ẤU 3.pdf` (which is the source for question wording, options and numbering).
+  - Each topic has `start`, its first question number: `t1` is Câu 1–17 and `t2` is Câu 18–36, continuing from topic 1 like the file. The bauble and the question header show `cur.start+i`.
   - Each question is a tuple `[question, answer, explanation, imgKey?]`.
   - A question written `"Sắp xếp các chữ đúng vị trí:|a / b / c"` is a scramble. The part after `|` is the shuffled letters.
   - `imgKey` (`a`/`b`/`c`) points into `IMG`, which maps to `assets/*.jpg` and marks a "Đuổi hình bắt chữ" picture question.
 - `WRONG[topicId][questionNumber]`: the 3 wrong options for multiple-choice questions.
-  - Keys are **1-based** question numbers, while `openQ(i)` is 0-based.
+  - Keys are **1-based** positions within the topic (not the displayed Câu number), while `openQ(i)` is 0-based.
   - Empty strings render as dashed blank slots. Most are still blank, waiting for the user to fill them in.
   - The correct answer's position A–D is rotated by formula in `buildOpts`, not stored.
 - `WRAP`: the "Đúc kết" closing text for each topic.
@@ -56,7 +57,7 @@ There is no build step, package manager, linter or test suite.
 **Screens:** `<section class="screen">` elements are switched with `show(id)`.
 - `home` → `board` (one topic's questions as a Christmas tree) → `q` (the question) → back to the board.
 - The board is a Christmas tree in both topics. Each question is a round bauble (`button.tile.bauble`, colours `c0`–`c3`) hanging on the tree; the tree itself (jagged tiers, light strings, star, trunk, gifts) is a background SVG `#treeArt`.
-  - `treeRows(n)` splits the questions into rows that grow from the top: 17 → 1·2·3·5·6 and 20 → 2·3·4·5·6.
+  - `treeRows(n)` splits the questions into rows that grow from the top: 17 → 1·2·3·5·6 and 19 → 1·3·4·5·6.
   - A played bauble (`.done`) turns paper-coloured with a dashed border, a faded number and a green ✓.
   - `layoutTree()` measures `#grid`, works out the slot size `b` from the free space, draws `#treeArt` and positions each bauble. It runs from `renderBoard`, from `show("board")` (the board must be visible to measure) and on `resize`.
   - The bauble is drawn smaller than its slot (`BALL = .9`, the team asked for smaller baubles), so the tree shows more green. Tune `BALL` to resize the baubles; the number is `.6 × --b`.
