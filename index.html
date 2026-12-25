@@ -253,6 +253,9 @@ body.xmas .garland,#end .garland{display:block}
 #q.pic .qimg{flex:1 1 0;min-height:0;height:auto;max-height:none;width:66%;max-width:100%;object-fit:cover;object-position:50% 50%}
 #q.pic .qtext{font-size:calc(clamp(30px,7vh,84px) * var(--qk,1));flex:0 0 auto}
 #q.pic .word{flex:0 0 auto;margin-top:1vh}
+/* câu hình: dời khoảng trống dưới "Câu …" xuống đáy thẻ để cả khối nhích lên mà hình giữ nguyên cỡ */
+#q.pic .qnum{margin-bottom:3vh}
+#q.pic .word{margin-bottom:6vh}
 .word .w{display:flex;gap:calc(var(--cs) * .08)}
 .word .ch{width:var(--cs);height:calc(var(--cs) * 1.16);display:flex;align-items:center;justify-content:center;
   background:var(--paper);border:var(--bw) solid var(--ink);border-radius:10px;box-shadow:0 calc(var(--sh) * .6) 0 var(--ink);
